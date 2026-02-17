@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1" width="300">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Brand</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<br>
+
+<button onclick="prevPage()">Previous</button>
+<button onclick="nextPage()">Next</button>
+</body>
+<script>
+    const mobiles = [
+  { id: 1, brand: "Apple" },
+  { id: 2, brand: "Samsung" },
+  { id: 3, brand: "OnePlus" },
+  { id: 4, brand: "Vivo" },
+  { id: 5, brand: "Oppo" },
+  { id: 6, brand: "Xiaomi" },
+  { id: 7, brand: "Realme" },
+  { id: 8, brand: "Motorola" },
+  { id: 9, brand: "Nokia" },
+  { id: 10, brand: "Sony" },
+  { id: 11, brand: "Google Pixel" },
+  { id: 12, brand: "Huawei" },
+  { id: 13, brand: "Honor" },
+  { id: 14, brand: "Asus" },
+  { id: 15, brand: "Lenovo" },
+  { id: 16, brand: "Infinix" },
+  { id: 17, brand: "Tecno" },
+  { id: 18, brand: "Micromax" },
+  { id: 19, brand: "Lava" },
+  { id: 20, brand: "iQOO" },
+  { id: 21, brand: "Nothing" },
+  { id: 22, brand: "HTC" },
+  { id: 23, brand: "BlackBerry" },
+  { id: 24, brand: "Alcatel" },
+  { id: 25, brand: "Panasonic" },
+  { id: 26, brand: "Sharp" },
+  { id: 27, brand: "TCL" },
+  { id: 28, brand: "ZTE" },
+  { id: 29, brand: "Coolpad" },
+  { id: 30, brand: "Meizu" }
+];
+
+const itemsPerPage = 10;
+let currentPage = 1;
+
+function displayTable() {
+  const start = (currentPage - 1) * itemsPerPage;
+  const end = start + itemsPerPage;
+
+  const pageData = mobiles.slice(start, end);
+
+  const tableBody = document.getElementById("tableBody");
+
+  tableBody.innerHTML = pageData.map(m => `
+    <tr>
+      <td>${m.id}</td>
+      <td>${m.brand}</td>
+    </tr>
+  `).join("");
+}
+
+function nextPage() {
+  if (currentPage < Math.ceil(mobiles.length / itemsPerPage)) {
+    currentPage++;
+    displayTable();
+  }
+}
+
+function prevPage() {
+  if (currentPage > 1) {
+    currentPage--;
+    displayTable();
+  }
+}
+
+displayTable();
+</script>
+</html>

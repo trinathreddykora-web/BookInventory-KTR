@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <style>
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            border: 2px solid black;
+            text-align: center;
+        }
+       
+        body{
+            background-color:aqua;
+        }
+        th{
+            background-color: red;
+        }
+        </style>
+</head>
+<body>
+     <table id="table" border="1">
+         <tr>
+            <th>Title</th>
+            <th>isbn</th>
+            <th>page Count</th>
+            <th>ThumbnailUrl</th>
+            <th>shortDescription</th>
+            <th>longDescription</th>
+            <th>Status</th>
+            <th>Authors</th>
+            <th>Categories</th>
+            <th>Prices</th>
+            <th>Currency</th>
+            <th>Discount</th>
+            <th>Discount units</th>
+        </tr>
+    </table>
+    <button onclick="prev()">prev</button>
+    <button onclick="next()">next</button>
+    <script src="books.js">
+    
+     const rows=10;
+    let current=1;
+   
+     book.forEach(element => {
+     var row=document.createElement("tr")
+     var book_title=document.createElement("td")
+     var is_bn=document.createElement("td")
+     var pagecount=document.createElement("td")
+     var thumbnails=document.createElement("td")
+     var shortDiscription=doc.createElement("td")
+     var longDiscription=doc.createElement("td")
+     var statuss=document.createElement("td")
+     var author=document.createElement("td")
+     var category=document.createElement("td")
+     var prices=document.createElement("td")
+     var currency_in=document.createElement("td")
+     var dis_count=document.createElement("td")
+     var dicount_units=document.createElement("td")
+
+     book_title.innerText=element.title;
+     is_bn.innerText=element.isbn;
+     pagecount.innerText=element.pageCount;
+     thumbnails.innerText=element.thumbnailUrl;
+      shortDiscription.innerText=element.shortdiscription;
+      longDiscription.innerText=element.longdiscription
+     statuss.innerText=element.status;
+     author.innerText=element.authors;
+     category.innerText=element.categories;
+     prices.innerText=element.price;
+     currency_in.innerText=element.currency;
+     dis_count.innerText=element.discount;
+     dicount_units.innerText=element.discountUnits;
+
+     row.appendChild(book_title);
+     row.appendChild(is_bn);
+     row.appendChild(pagecount);
+     row.appendChild(thumbnails);
+     row.appendChild(statuss);
+     row.appendChild(author);
+     row.appendChild(category);
+     row.appendChild(prices);
+     row.appendChild(currency_in);
+     row.appendChild(dis_count);
+     row.appendChild(dicount_units);
+
+     document.getElementById("table").appendChild(row)
+     });
+
+  
+  
+     
+    function next()
+    {
+      if(current<books.length/rows)
+       {
+         current++
+        display()
+    }
+     }
+    
+   
+    function prev(){
+      if(current>1){
+      current--;
+      display()
+    }
+  }
+    
+     </script>
+
+</body>
+</html>
